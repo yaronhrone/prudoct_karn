@@ -8,15 +8,14 @@ import java.sql.SQLException;
 public class ChocolateMapper implements RowMapper<Chocolate> {
     @Override
     public Chocolate mapRow(ResultSet rs, int rowNum) throws SQLException {
-        return new Chocolate(
-            rs.getInt("id"),
-            rs.getString("chocolate_name"),
-            rs.getString("color"),
-            rs.getString("filling"),
-            rs.getBoolean("veg"),
-            rs.getString("image"),
-            rs.getDouble("price")
+        Chocolate chocolate = new Chocolate();
+        chocolate.setId(rs.getInt("id"));
+        chocolate.setName( rs.getString("name"));
+        chocolate.setDescription(rs.getString("description"));
+        chocolate.setVeg(rs.getBoolean("veg"));
+        chocolate.setImage(rs.getString("image"));
+        chocolate.setPrice(rs.getDouble("price"));
 
-        );
+        return chocolate;
     }
 }

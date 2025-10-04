@@ -5,23 +5,21 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Chocolate {
     private int id;
-    @JsonProperty("chocolate_name")
     private String name;
-    private String color;
-    private String filling;
-    private Boolean veg;
+    private String description;
+    @JsonProperty("veg")
+    private Boolean isVeg;
     private String image;
     private double price;
 
     public Chocolate() {
     }
 
-    public Chocolate(int id, String name, String color, String filling, Boolean veg, String image, double price) {
+    public Chocolate(int id, String name, String description, Boolean isVeg, String image, double price) {
         this.id = id;
         this.name = name;
-        this.color = color;
-        this.filling = filling;
-        this.veg = veg;
+        this.description = description;
+        this.isVeg = isVeg;
         this.image = image;
         this.price = price;
     }
@@ -35,22 +33,34 @@ public class Chocolate {
     }
 
     public int getId() {
+
         return id;
     }
 
     public void setId(int id) {
+
+
         this.id = id;
     }
 
     @Override
     public String toString() {
         return "Chocolate{" +
-                "name='" + name + '\'' +
-                ", color='" + color + '\'' +
-                ", filling='" + filling + '\'' +
-                ", veg=" + veg +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", isVeg=" + isVeg +
                 ", image='" + image + '\'' +
+                ", price=" + price +
                 '}';
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getName() {
@@ -61,28 +71,13 @@ public class Chocolate {
         this.name = name;
     }
 
-    public String getColor() {
-        return color;
-    }
-
-    public void setColor(String color) {
-        this.color = color;
-    }
-
-    public String getFilling() {
-        return filling;
-    }
-
-    public void setFilling(String filling) {
-        this.filling = filling;
-    }
 
     public Boolean getVeg() {
-        return veg;
+        return isVeg;
     }
 
     public void setVeg(Boolean veg) {
-        this.veg = veg;
+        this.isVeg = veg;
     }
 
     public String getImage() {

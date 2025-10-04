@@ -22,8 +22,12 @@ public class ChocolateController {
     @PostMapping
     public ResponseEntity<String> createChocolate(@RequestBody Chocolate chocolate){
         try {
-            System.out.println("yes");
-        return new ResponseEntity<>(chocolateService.createChocolate(chocolate), HttpStatus.OK);
+          String result = chocolateService.createChocolate(chocolate);
+          if (result.contains("created")) {
+              return new ResponseEntity<>(result, HttpStatus.OK);
+          }else {
+              return new ResponseEntity<>(result,HttpStatus.BAD_REQUEST);
+          }
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -32,8 +36,11 @@ public class ChocolateController {
     @GetMapping("/{name}")
     public ResponseEntity<Chocolate> getChocolateBYName(@PathVariable String name){
         try {
-
-        return new ResponseEntity<>( chocolateService.getChocolateByName(name),HttpStatus.OK);
+            Chocolate chocolate = chocolateService.getChocolateByName(name);
+if (chocolate == null){
+    return new ResponseEntity("not found",HttpStatus.NOT_FOUND);
+}
+        return new ResponseEntity<>( chocolate,HttpStatus.OK);
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -60,6 +67,29 @@ public class ChocolateController {
                 return new ResponseEntity<>(r,HttpStatus.NOT_FOUND);
         } catch (Exception e) {
             System.out.println(e.getMessage());
+            return new ResponseEntity<>(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    @GetMapping("/get-by-id/{id}")
+    public ResponseEntity<Chocolate> getChocolateById(@PathVariable int id){
+        try {
+            Chocolate chocolate = chocolateService.getChocolateById(id);
+
+            return new ResponseEntity<>(chocolate,HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    @PutMapping("/update")
+    public ResponseEntity<String> updateChocolate(@RequestBody Chocolate chocolate){
+        try {
+            String result = chocolateService.updateChocolate(chocolate);
+            if (result.contains("updated")) {
+                return new ResponseEntity<>(result,HttpStatus.OK);
+            }
+            return new ResponseEntity<>(result,HttpStatus.NOT_FOUND);
+        } catch (Exception e) {
+
             return new ResponseEntity<>(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }

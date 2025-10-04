@@ -38,15 +38,16 @@ public class CakeController {
     @GetMapping("/{cake}")
     public ResponseEntity<Cakes> getCakeByName(@PathVariable String cake){
         try {
+            System.out.println(cake + "get cake before");
             Cakes cakes = cakesService.getCakeByName(cake);
-            System.out.println(cake + "get cake");
-            if (cake != null){
+            System.out.println(cakes + "get cake");
+            if (cakes != null){
                 return new ResponseEntity<>(cakes,HttpStatus.OK);
-            }else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);}
+            }
+            return new ResponseEntity("Not Found the Cake",HttpStatus.NOT_FOUND);
         } catch (Exception e) {
             System.out.println(e.getMessage());
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
 
         }
 
@@ -86,7 +87,22 @@ public class CakeController {
                 return new ResponseEntity<>(updateCake, HttpStatus.OK);
             }else {
                 return new ResponseEntity<>("Not Found the Cake",HttpStatus.NOT_FOUND);
-}
+
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    @GetMapping("/get-by-id/{id}")
+    public ResponseEntity<Cakes> getCakeById(@PathVariable int id){
+        try {
+            Cakes cakes = cakesService.getCakeById(id);
+            if (cakes != null){
+                return new ResponseEntity<>(cakes,HttpStatus.OK);
+            }else {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
         } catch (Exception e) {
             System.out.println(e.getMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

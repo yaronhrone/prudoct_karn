@@ -28,6 +28,13 @@ public class CakesService {
     }
 
     public Cakes getCakeByName(String name) {
+        System.out.println(name + "get cake before");
+        if (name != null) {
+            name = name.trim(); // מסיר רווחים מימין/שמאל
+            name = name.replace("\u200E", ""); // מסיר תו כיוון (LTR/RTL)
+            name = name.replaceAll("\\p{C}", ""); // מסיר תווים בלתי נראים אחרים
+        }
+        System.out.println(name + "get cake after");
         return cakesRepository.getCakeByName(name);
     }
 
@@ -43,5 +50,8 @@ public class CakesService {
             return "The cake is not exists!!";
         }
         return cakesRepository.updateCake(cakes);
+    }
+    public Cakes getCakeById(int id) {
+        return cakesRepository.getCakeById(id);
     }
 }

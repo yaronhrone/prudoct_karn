@@ -24,13 +24,25 @@ public class ChocolateService {
     }
 
     public Chocolate getChocolateByName(String name){
-    { return chocolateRepository.getChocolateByName(name);
+        if (chocolateRepository.getChocolateByName(name) == null) {
+            return null;
         }
+     return chocolateRepository.getChocolateByName(name);
+
     }
     public String deleteChocolate(String name){
         if (chocolateRepository.getChocolateByName(name) == null) {
             return "The chocolate is not exists";
         }
         return chocolateRepository.deleteChocolate(name);
+    }
+    public Chocolate getChocolateById(int id){
+        return chocolateRepository.getChocolateById(id);
+    }
+    public String updateChocolate(Chocolate chocolate){
+        if (chocolateRepository.getChocolateById(chocolate.getId()) == null) {
+            return "The chocolate is not exists";
+        }
+        return chocolateRepository.updateChocolate(chocolate);
     }
 }

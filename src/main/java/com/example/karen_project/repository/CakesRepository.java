@@ -55,8 +55,8 @@ public class CakesRepository {
 try {
             String sql = String.format("SELECT * FROM %s WHERE name = ?",CAKES_TABLE);
         return jdbcTemplate.queryForObject(sql , new CakesMapper(),name);
-} catch (DataAccessException e) {
-    System.out.println(e.getMessage());
+} catch (Exception e) {
+    System.out.println(e.getMessage() + "The cake is not found!");
     return null;
 }
 
@@ -70,6 +70,10 @@ try {
             String sql = String.format("UPDATE %s SET name = ?, image = ?, price = ?, description = ?, veg = ? WHERE name = ?",CAKES_TABLE);
             jdbcTemplate.update(sql,cakes.getName(),cakes.getImage(),cakes.getPrice(),cakes.getDescription(),cakes.isVeg(),cakes.getName());
             return "The cake is updated!";
+        }
+        public Cakes getCakeById(int id){
+            String sql = String.format("SELECT * FROM %s WHERE id = ?",CAKES_TABLE);
+            return jdbcTemplate.queryForObject(sql , new CakesMapper(),id);
         }
 
     }
