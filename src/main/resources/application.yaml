@@ -17,3 +17,9 @@ spring:
     port: 6379
     ttl: 300 # 5 minutes
     is-redis-server-active: true
+
+# Must match jwt.secret in the users/security service (8081) - both services
+# validate tokens issued by that service. Override with the JWT_SECRET env
+# var in production instead of relying on the default below.
+jwt:
+  secret: ${JWT_SECRET:your/jwt/secret/key123456789/012345678901234567890123456789}
