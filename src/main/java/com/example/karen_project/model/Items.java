@@ -3,32 +3,54 @@ package com.example.karen_project.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class Chocolate {
+import java.math.BigDecimal;
+
+public class Items {
     private int id;
     private String name;
     private String description;
-    @JsonProperty("veg")
     private Boolean isVeg;
+    private String category;
     private String image;
-    private double price;
+    private BigDecimal price;
+    @JsonProperty("delete_img_id")
+    private String deleteImgId;
 
-    public Chocolate() {
+    public Items() {
     }
 
-    public Chocolate(int id, String name, String description, Boolean isVeg, String image, double price) {
+    public Items(int id, String name, String description, Boolean isVeg, String category, String image, BigDecimal price, String deleteImgId) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.isVeg = isVeg;
+        this.category = category;
         this.image = image;
         this.price = price;
+        this.deleteImgId = deleteImgId;
     }
 
-    public double getPrice() {
+    public String getDeleteImgId() {
+        return deleteImgId;
+    }
+
+    public void setDeleteImgId(String deleteImgId) {
+        this.deleteImgId = deleteImgId;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
@@ -45,13 +67,15 @@ public class Chocolate {
 
     @Override
     public String toString() {
-        return "Chocolate{" +
+        return "Items{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +
                 ", isVeg=" + isVeg +
+                ", category='" + category + '\'' +
                 ", image='" + image + '\'' +
                 ", price=" + price +
+
                 '}';
     }
 

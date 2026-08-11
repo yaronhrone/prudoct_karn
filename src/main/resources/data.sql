@@ -2,42 +2,70 @@
 
 CREATE TABLE items (
 id INT AUTO_INCREMENT,
-name VARCHAR(20) UNIQUE NOT NULL,
+name VARCHAR(200) UNIQUE NOT NULL,
 description VARCHAR(1255) NOT NULL,
-veg BOOLEAN NOT NULL,
-image VARCHAR(1000) NOT NULL,
-price DOUBLE NOT NULL,
-category VARCHAR(20) NOT NULL,
+isVeg BOOLEAN NOT NULL,
+image VARCHAR(1000) ,
+price DECIMAL(10,2) NOT NULL,
+category VARCHAR(100) NOT NULL,
+delete_img_id VARCHAR(1000),
 PRIMARY KEY(id)
 );
+-- Cookies (15)
+INSERT INTO items (name, description, isVeg, image, price, category) VALUES
+('עוגיית שוקולד צ׳יפס', 'עוגיית שוקולד צ׳יפס טרייה ופריכה', true, '', 6.50, 'cookie'),
+('עוגיית חמאה', 'עוגייה קלאסית חמאתית', true, '', 5.50, 'cookie'),
+('עוגיית שיבולת שועל', 'עוגייה בריאה עם שיבולת שועל ודבש', true, '', 7.00, 'cookie'),
+('עוגיית בוטנים', 'עוגייה פריכה עם גרגירי בוטנים', true, '', 7.50, 'cookie'),
+('עוגיית מייפל', 'עוגייה מתוקה בטעם מייפל', true, '', 6.00, 'cookie'),
+('עוגיית קינמון', 'עוגייה מתובלת בקינמון', true, '', 6.50, 'cookie'),
+('עוגיית שקדים', 'עוגייה פריכה עם חתיכות שקדים', true, '', 7.00, 'cookie'),
+('עוגיית שוקולד לבן', 'עוגיית שוקולד לבן רכה', true, '', 7.50, 'cookie'),
+('עוגיית פקאן', 'עוגייה פריכה עם אגוזי פקאן', true, '', 8.00, 'cookie'),
+('עוגיית חמאת בוטנים', 'עוגייה עשירה בחמאת בוטנים', true, '', 7.50, 'cookie'),
+('עוגיית קוקוס', 'עוגייה רכה ומתוקה עם קוקוס', true, '', 6.50, 'cookie'),
+('עוגיית תפוחים וקינמון', 'עוגייה עם חתיכות תפוחים וקינמון', true, '', 7.00, 'cookie'),
+('עוגיית שוקולד מריר', 'עוגייה עשירה בשוקולד מריר', true, '', 7.50, 'cookie'),
+('עוגיית דובדבנים', 'עוגייה עם דובדבנים מיובשים', true, '', 7.00, 'cookie'),
+('עוגיית וניל', 'עוגייה קלאסית בטעם וניל', true, '', 6.00, 'cookie');
 
+-- Cakes (15)
+INSERT INTO items (name, description, isVeg, image, price, category) VALUES
+('עוגת שוקולד', 'עוגת שוקולד עשירה ועסיסית', true, '', 45.00, 'cake'),
+('עוגת וניל', 'עוגת וניל קלאסית', true, '', 40.00, 'cake'),
+('עוגת גבינה', 'עוגת גבינה אפויה עם קרם גבינה', true, '', 50.00, 'cake'),
+('עוגת שכבות שוקולד', 'עוגת שכבות עם קרם שוקולד', true, '', 55.00, 'cake'),
+('עוגת פירות יער', 'עוגה עם פירות יער טריים', true, '', 52.00, 'cake'),
+('עוגת תפוחים', 'עוגת תפוחים רכה ומתוקה', true, '', 48.00, 'cake'),
+('עוגת קרם וניל', 'עוגה עם קרם וניל עשיר', true, '', 50.00, 'cake'),
+('עוגת שוקולד ואגוזים', 'עוגה עם שוקולד ואגוזים קלויים', true, '', 55.00, 'cake'),
+('עוגת מוס שוקולד', 'עוגת מוס שוקולד אוורירית', true, '', 60.00, 'cake'),
+('עוגת דובדבנים', 'עוגה עם דובדבנים טריים', true, '', 52.00, 'cake'),
+('עוגת לימון', 'עוגה בטעם לימון רענן', true, '', 50.00, 'cake'),
+('עוגת קרם שקדים', 'עוגת קרם עם טעם שקדים', true, '', 55.00, 'cake'),
+('עוגת פיסטוק', 'עוגה עשירה בפיסטוק', true, '', 60.00, 'cake'),
+('עוגת שוקולד לבן ופירות', 'עוגת שוקולד לבן עם פירות',true, '', 58.00, 'cake'),
+('עוגת קרם שוקולד', 'עוגת קרם שוקולד עסיסית',true, '', 55.00, 'cake');
 
-INSERT INTO items (name, image, price, description, veg) VALUES
-('עוגת שוקולד קלאסית', 'https://example.com/images/chocolate_cake.jpg', 49.90, 'עוגת שוקולד עשירה עם ציפוי גנאש מריר', TRUE),
-('עוגת גבינה אפויה', 'https://example.com/images/cheesecake.jpg', 55.00, 'עוגת גבינה אפויה בתנור עם תחתית ביסקוויטים', TRUE),
-('עוגת גזר עם אגוזים', 'https://example.com/images/carrot_cake.jpg', 42.50, 'עוגת גזר עסיסית עם אגוזי מלך וציפוי גבינת שמנת', TRUE),
-('עוגת וניל עם תותים', 'https://example.com/images/vanilla_strawberry_cake.jpg', 59.00, 'עוגת וניל רכה עם שכבות תותים וקצפת', TRUE);
-
-
-
-INSERT INTO items (name, description, veg, image,price) VALUES
-('Dark Bliss', 'Dark Brown Hazelnut Cream', true, 'https://images.pexels.com/photos/1234567/pexels-photo-1234567.jpeg',10),
-('Milk Magic', 'Milk Chocolate Caramel', false, 'https://media.istockphoto.com/id/1276645382/photo/chocolate-assortment-background-top-view-of-different-kinds-of-chocolate.jpg?b=1&s=612x612&w=0&k=20&c=ZQ8Hgeb3akXbi3d6faOrGi902WgGs50LyCX6ueG0_I0=',10),
-('White Dream', 'White Vanilla', true, 'https://www.pexels.com/photo/white-chocolate-pieces-3456789/',12),
-('Ruby Kiss', 'Pink Raspberry', false, 'https://www.pexels.com/photo/ruby-chocolate-truffles-4567890/',12),
-('Minty Night', 'Dark Brown with Green Mint Cream', true, 'https://www.pexels.com/photo/mint-chocolate-bar-5678901/',10);
-
-
-INSERT INTO items (name, description, veg, image, price) VALUES
-('Dark Almond', 'Dark Brown Almond', true, 'dark_almond.jpg', 12.0),
-('Milk Hazelnut', 'Light Brown Hazelnut Cream', true, 'milk_hazelnut.jpg', 10.0),
-('White Strawberry', 'White Strawberry Cream', true, 'white_strawberry.jpg', 11.5),
-('Caramel Delight', 'Golden Brown Caramel', true, 'caramel_delight.jpg', 9.5),
-('Mint Crunch', 'Dark Green Tint Mint Cream', true, 'mint_crunch.jpg', 10.5),
-('Coffee Truffle', 'Dark Brown Coffee Ganache', true, 'coffee_truffle.jpg', 13.0),
-('Pistachio Dream', 'Light Green Tint Pistachio Cream', true, 'pistachio_dream.jpg', 14.0),
-('Coconut Bliss', 'White Brown Tint Coconut Flakes', true, 'coconut_bliss.jpg', 12.5),
-('Raspberry Dark', 'Dark Red Tint Raspberry Jam', true, 'raspberry_dark.jpg', 13.5),
-('Orange Zest', 'Dark Brown with Orange Tint Orange Cream', true, 'orange_zest.jpg', 11.0),
-('Peanut Butter Cup', 'Milk Brown Peanut Butter', true, 'peanut_butter_cup.jpg', 9.0),
-('Honey Nougat', 'Golden Brown Honey Nougat', true, 'honey_nougat.jpg', 12.0);
+-- Chocolates (20)
+INSERT INTO items (name, description, isVeg, image, price, category) VALUES
+('שוקולד מריר 70%', 'שוקולד מריר איכותי 70%', true, '', 15.00, 'chocolate'),
+('שוקולד חלב', 'שוקולד חלב עשיר', true, '', 14.00, 'chocolate'),
+('שוקולד לבן', 'שוקולד לבן חלק', true, '', 14.50, 'chocolate'),
+('שוקולד אגוזים', 'שוקולד עם חתיכות אגוזים', true, '', 16.00, 'chocolate'),
+('שוקולד מריר עם פירות יער', 'שוקולד מריר עם פירות יער', true, '', 16.50, 'chocolate'),
+('שוקולד קרמל', 'שוקולד עם קרמל עשיר', true, '', 16.00, 'chocolate'),
+('שוקולד מנטה', 'שוקולד בטעם מנטה מרענן', true, '', 15.50, 'chocolate'),
+('שוקולד שקדים', 'שוקולד עם שקדים קלויים', true, '', 16.50, 'chocolate'),
+('שוקולד לוז', 'שוקולד עם לוז קלוי', true, '', 16.50, 'chocolate'),
+('שוקולד קוקוס', 'שוקולד עם קוקוס טחון', true, '', 15.50, 'chocolate'),
+('שוקולד תפוז', 'שוקולד בטעם תפוזים', true, '', 15.50, 'chocolate'),
+('שוקולד פטל', 'שוקולד עם פטל מיובש', true, '', 16.00, 'chocolate'),
+('שוקולד בננה', 'שוקולד עם פירות בננה מיובשים', true, '', 16.00, 'chocolate'),
+('שוקולד דובדבן', 'שוקולד עם דובדבנים מיובשים', true, '', 16.50, 'chocolate'),
+('שוקולד חם', 'שוקולד מותך חם', true, '', 15.00, 'chocolate'),
+('שוקולד קרמל מלוח', 'שוקולד עם קרמל מלוח', true, '', 16.50, 'chocolate'),
+('שוקולד פקאן', 'שוקולד עם פקאן קלוי', true, '', 17.00, 'chocolate'),
+('שוקולד מריר אגוזי לוז', 'שוקולד מריר עם אגוזי לוז', true, '', 17.00, 'chocolate'),
+('שוקולד מוס', 'שוקולד מוס אוורירי', true, '', 17.50, 'chocolate'),
+('שוקולד בוטנים', 'שוקולד עם חמאת בוטנים', true, '', 16.50, 'chocolate');
